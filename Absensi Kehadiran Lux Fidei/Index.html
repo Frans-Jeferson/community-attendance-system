@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ABSENSI KOMBAS ST.CLARA</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- SheetJS Library untuk export Excel -->
+  <script src="https://unpkg.com/xlsx/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h2>ABSENSI KOMBAS ST.CLARA</h2>
+
+    <!-- Form Input Kehadiran -->
+    <form id="attendanceForm">
+      <label for="name">Nama Lengkap</label>
+      <input type="text" id="name" placeholder="Masukkan nama lengkap" required>
+
+      <label for="placeOfBirth">Tempat Lahir</label>
+      <input type="text" id="placeOfBirth" placeholder="Masukkan tempat lahir" required>
+
+      <label for="dateOfBirth">Tanggal Lahir</label>
+      <input type="date" id="dateOfBirth" placeholder="dd-mm-yyyy" required>
+
+      <label for="phone">No. HP / WhatsApp</label>
+      <input type="text" id="phone" placeholder="Masukkan nomor HP / WA" required>
+
+      <label for="instagram">Username Instagram</label>
+      <input type="text" id="instagram" placeholder="Masukkan username IG" required>
+
+      <label for="community">Lingkungan / Komunitas / Wilayah</label>
+      <input type="text" id="community" placeholder="Masukkan lingkungan/komunitas/wilayah" required>
+
+      <button type="submit">Submit Kehadiran</button>
+    </form>
+
+    <div class="output-section">
+
+      <!-- Daftar Kehadiran (Card / Tulisan) -->
+      <h3>Daftar Kehadiran (Tulisan)</h3>
+      <div class="attendance-list" id="attendanceList"></div>
+
+      <!-- Tabel Kehadiran Utama -->
+      <h3>Daftar Kehadiran (Tabel)</h3>
+      <div class="table-wrapper">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Tempat Lahir</th>
+              <th>Tanggal Lahir</th>
+              <th>No. HP / WA</th>
+              <th>Instagram</th>
+              <th>Lingkungan / Komunitas</th>
+              <th>Waktu Kehadiran</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Tabel Tempat & Tanggal Lahir (Grup) -->
+      <h3>Daftar Berdasarkan Tempat & Tanggal Lahir</h3>
+      <div class="table-wrapper">
+        <table id="birthTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Nama</th>
+              <th>Tempat Lahir</th>
+              <th>Tanggal Lahir</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Tabel Jumlah Kehadiran Bulanan -->
+      <h3>Jumlah Kehadiran per Bulan</h3>
+      <div class="table-wrapper">
+        <table id="monthlyCountTable">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Jan</th><th>Feb</th><th>Mar</th><th>Apr</th>
+              <th>May</th><th>Jun</th><th>Jul</th><th>Aug</th>
+              <th>Sep</th><th>Oct</th><th>Nov</th><th>Dec</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Tabel Persentase Kehadiran Bulanan & Tahunan -->
+      <h3>Persentase Kehadiran Bulanan & Tahunan</h3>
+      <div class="table-wrapper">
+        <table id="monthlyPercentTable">
+          <thead>
+            <tr>
+              <th>Nama</th>
+              <th>Jan %</th><th>Feb %</th><th>Mar %</th><th>Apr %</th>
+              <th>May %</th><th>Jun %</th><th>Jul %</th><th>Aug %</th>
+              <th>Sep %</th><th>Oct %</th><th>Nov %</th><th>Dec %</th>
+              <th>Persentase Tahun %</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Tabel tambahan berdasarkan grup -->
+      <h3>Peserta Berdasarkan Tempat Lahir Sama</h3>
+      <div class="table-wrapper">
+        <table id="placeGroupTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Peserta</th>
+              <th>Tempat Lahir</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Peserta Berdasarkan Bulan Lahir Sama</h3>
+      <div class="table-wrapper">
+        <table id="monthGroupTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Peserta</th>
+              <th>Bulan</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Peserta Berdasarkan Tahun Lahir Sama</h3>
+      <div class="table-wrapper">
+        <table id="yearGroupTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Peserta</th>
+              <th>Tahun</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h3>Peserta Berdasarkan Lingkungan / Komunitas Sama</h3>
+      <div class="table-wrapper">
+        <table id="communityGroupTable">
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Peserta</th>
+              <th>Lingkungan / Komunitas</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <!-- Tombol Download Excel -->
+      <button id="downloadExcel">Download Excel</button>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">Absensi berhasil!</div>
+
+  <!-- Script JS -->
+  <script src="script.js"></script>
+</body>
+</html>
